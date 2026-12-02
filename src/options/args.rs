@@ -569,6 +569,14 @@ pub struct MemoryArgs {
         alias = "short-gpu-names"
     )]
     pub short_gpu_names: bool,
+
+    #[arg(
+        long,
+        action = ArgAction::SetTrue,
+        help = "Choosing to only show the % of memory used and actual usage / total memory",
+        alias = "memory-light-graph"
+    )]
+    pub memory_light_graph: bool,
 }
 
 /// Disk arguments/config options.

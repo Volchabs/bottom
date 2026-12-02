@@ -99,6 +99,7 @@ pub struct AppConfigFields {
     pub gpu_usage_legend_position: Option<LegendPosition>,
     #[cfg(feature = "gpu")]
     pub gpu_usage_short_names: bool,
+    pub memory_light_graph: bool,
 }
 
 /// For filtering out information

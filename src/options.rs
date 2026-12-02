@@ -572,6 +572,7 @@ pub(crate) fn init_app(args: BottomArgs, config: Config) -> Result<(App, BottomL
         gpu_usage_legend_position,
         #[cfg(feature = "gpu")]
         gpu_usage_short_names: get_gpu_usage_short_names(config),
+        memory_light_graph: get_mem_light_graph(args)
     };
 
     let process_default_sort = match &args.process.process_default_sort {
@@ -1534,6 +1535,15 @@ pub(crate) fn get_terminal_title<'a>(
     })?;
 
     Some(parse_title(title))
+}
+
+fn get_mem_light_graph(args: &BottomArgs) -> bool {
+    if args.memory.memory_light_graph {
+        return true;
+    }
+    else {
+        return false;
+    }
 }
 
 #[cfg(test)]
